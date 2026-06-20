@@ -1,0 +1,167 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+    min-height: 100vh;
+}
+
+
+/* TOPO */
+
+.topo {
+    padding: 30px;
+    text-align: center;
+    background: #111827;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.topo h1 {
+    margin-bottom: 20px;
+    font-size: 2.5rem;
+}
+
+#pesquisa {
+    width: 100%;
+    max-width: 400px;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    outline: none;
+    font-size: 1rem;
+}
+
+
+/* CARDS */
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    padding: 40px;
+}
+
+.card {
+    background: #1e293b;
+    border-radius: 18px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 2px solid transparent;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.03);
+    border-color: #22c55e;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.card img {
+    width: 120px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    font-size: 1.2rem;
+}
+
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.ativo {
+    display: flex;
+}
+
+.modal-conteudo {
+    background: #111827;
+    width: 100%;
+    max-width: 600px;
+    border-radius: 20px;
+    padding: 30px;
+    position: relative;
+    animation: aparecer 0.3s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-conteudo img {
+    width: 180px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.modal-conteudo h2 {
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+.info p {
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.fechar {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: crimson;
+    border: none;
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.fechar:hover {
+    background: red;
+}
+
+
+/* RESPONSIVO */
+
+@media (max-width: 600px) {
+    .topo h1 {
+        font-size: 2rem;
+    }
+    .cards-container {
+        padding: 20px;
+    }
+    .modal-conteudo {
+        padding: 20px;
+    }
+    .modal-conteudo img {
+        width: 140px;
+    }
+}
